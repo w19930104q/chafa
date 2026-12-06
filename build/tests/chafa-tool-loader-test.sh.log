@@ -1,0 +1,9 @@
+../tools/chafa/chafa -f sixel --threads 12 --animate no ../../tests/data/good/pixel.gif >/dev/null
+../tools/chafa/chafa -f sixel --threads 12 --animate no ../../tests/data/good/pixel.jpeg >/dev/null
+../tools/chafa/chafa -f sixel --threads 12 --animate no ../../tests/data/good/pixel.png >/dev/null
+../tools/chafa/chafa -f sixel --threads 12 --animate no ../../tests/data/good/pixel.qoi >/dev/null
+../tools/chafa/chafa -f sixel --threads 12 --animate no ../../tests/data/good/pixel.svg >/dev/null
+../tools/chafa/chafa -f sixel --threads 12 --animate no ../../tests/data/good/pixel.tiff >/dev/null
+../tools/chafa/chafa -f sixel --threads 12 --animate no ../../tests/data/good/pixel.webp >/dev/null
+../tools/chafa/chafa -f sixel --threads 12 --animate no ../../tests/data/good/pixel.xwd >/dev/null
+PASS chafa-tool-loader-test.sh (exit status: 0)

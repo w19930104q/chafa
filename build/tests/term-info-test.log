@@ -1,0 +1,11 @@
+TAP version 14
+# random seed: R02Sc1a287178afbeef01c09094e50c6b2f4
+1..5
+# Start of term-info tests
+ok 1 /term-info/formatting
+ok 2 /term-info/dynamic
+ok 3 /term-info/parsing
+ok 4 /term-info/parsing-legacy
+ok 5 /term-info/parsing-varargs
+# End of term-info tests
+PASS term-info-test (exit status: 0)

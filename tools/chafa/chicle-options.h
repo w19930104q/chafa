@@ -83,6 +83,12 @@ ChicleProbeMode;
  * wants us to pick appropriate grid parameters based on the view size */
 #define CHICLE_GRID_AUTO -2
 
+/* The generated terminal-sequence decimal formatter supports four digits. */
+#define CHICLE_KITTY_IMAGE_ID_MAX 9999U
+
+/* Unicode placeholder placement IDs are encoded in an 8-bit foreground color. */
+#define CHICLE_KITTY_PLACEHOLDER_ID_MAX 255U
+
 typedef struct
 {
     gchar *executable_name;
@@ -169,6 +175,13 @@ typedef struct
     ChafaTermInfo *term_info;
 
     gboolean do_dump_detect;
+
+    /* Explicit Kitty image ID requested with --image-id. 0 means unset. */
+    guint image_id;
+    gboolean image_id_set;
+
+    /* Emit a Kitty delete sequence for options.image_id instead of rendering. */
+    gboolean remove_image;
 }
 ChicleOptions;
 

@@ -298,19 +298,35 @@ build_image_chunks (ChafaKittyRenderer *kitty_renderer, ChafaPassthroughEncoder 
 
 static void
 build_immediate (ChafaKittyRenderer *kitty_renderer, ChafaTermInfo *term_info, GString *out_str,
-                 gint width_cells, gint height_cells)
+                 gint width_cells, gint height_cells, gint placement_id)
 {
     ChafaPassthroughEncoder ptenc;
     gchar seq [CHAFA_TERM_SEQ_LENGTH_MAX + 1];
+    gchar *p0;
 
     chafa_passthrough_encoder_begin (&ptenc, CHAFA_PASSTHROUGH_NONE, term_info, out_str);
 
-    *chafa_term_info_emit_begin_kitty_immediate_image_v1 (term_info, seq,
-                                                          32,
-                                                          kitty_renderer->width,
-                                                          kitty_renderer->height,
-                                                          width_cells,
-                                                          height_cells) = '\0';
+    if (placement_id >= 1)
+    {
+        p0 = chafa_term_info_emit_begin_kitty_immediate_image_with_id_v1 (
+            term_info, seq, 32,
+            kitty_renderer->width,
+            kitty_renderer->height,
+            width_cells,
+            height_cells,
+            (guint) placement_id);
+        *p0 = '\0';
+    }
+    else
+    {
+        p0 = chafa_term_info_emit_begin_kitty_immediate_image_v1 (term_info, seq,
+                                                                  32,
+                                                                  kitty_renderer->width,
+                                                                  kitty_renderer->height,
+                                                                  width_cells,
+                                                                  height_cells);
+        *p0 = '\0';
+    }
     chafa_passthrough_encoder_append (&ptenc, seq);
     chafa_passthrough_encoder_flush (&ptenc);
 
@@ -464,12 +480,11 @@ chafa_kitty_renderer_build_ansi (ChafaKittyRenderer *kitty_renderer,
     if (passthrough == CHAFA_PASSTHROUGH_NONE)
     {
         build_immediate (kitty_renderer, term_info, out_str,
-                         width_cells, height_cells);
+                         width_cells, height_cells, placement_id);
     }
     else
     {
-        /* Make IDs in the first <256 range predictable, but as the range
-         * cycles we add one to skip over every ID==0 */
+        /* Unicode placeholders encode the ID in an 8-bit foreground color. */
         if (placement_id < 1)
             placement_id = 1;
         else if (placement_id > 255)

@@ -1,0 +1,8 @@
+TAP version 14
+# random seed: R02Sc0ed9576ff13bf79996b5ce3845190af
+1..2
+# Start of palette tests
+ok 1 /palette/level-round-trip
+ok 2 /palette/snap
+# End of palette tests
+PASS palette-test (exit status: 0)

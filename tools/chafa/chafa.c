@@ -75,6 +75,7 @@ extern int _CRT_glob = 1;
 
 static volatile sig_atomic_t interrupted_by_user = FALSE;
 static ChiclePlacementCounter *placement_counter;
+static gint watch_placement_id = -1;
 
 #ifdef HAVE_TERMIOS_H
 static struct termios saved_termios;
@@ -673,7 +674,8 @@ out:
 
 static RunResult
 run_generic (const gchar *filename, ChicleMediaLoader *media_loader,
-             gboolean is_first_file, gboolean is_first_frame)
+             gboolean is_first_file, gboolean is_first_frame,
+             gint fixed_placement_id)
 {
     gboolean is_animation = FALSE;
     gdouble anim_duration_s = options.file_duration_s >= 0.0 ? options.file_duration_s : G_MAXDOUBLE;
@@ -681,7 +683,7 @@ run_generic (const gchar *filename, ChicleMediaLoader *media_loader,
     GTimer *timer;
     gint loop_n = 0;
     GString **gsa;
-    gint placement_id = -1;
+    gint placement_id = fixed_placement_id;
     gint frame_count = 0;
     RunResult result = FILE_FAILED;
     gint dest_width = 0, dest_height = 0;
@@ -693,11 +695,8 @@ run_generic (const gchar *filename, ChicleMediaLoader *media_loader,
         goto out;
 
     if (options.pixel_mode == CHAFA_PIXEL_MODE_KITTY
-        && options.passthrough != CHAFA_PASSTHROUGH_NONE)
+        && placement_counter && placement_id < 0)
     {
-        if (!placement_counter)
-            placement_counter = chicle_placement_counter_new ();
-
         placement_id = chicle_placement_counter_get_next_id (placement_counter);
     }
 
@@ -904,6 +903,12 @@ run_watch (const gchar *filename)
 
     timer = g_timer_new ();
 
+    /* A watch session redraws one logical preview. Reuse the same image ID
+     * for every refresh so the terminal replaces that preview instead of
+     * accumulating a new image on each poll. */
+    if (options.pixel_mode == CHAFA_PIXEL_MODE_KITTY && placement_counter)
+        watch_placement_id = (gint) chicle_placement_counter_get_next_id (placement_counter);
+
     for ( ; !interrupted_by_user; )
     {
         struct stat sbuf;
@@ -918,7 +923,8 @@ run_watch (const gchar *filename)
             media_loader = chicle_media_loader_new (filename, prescale_width, prescale_height, NULL);
             if (media_loader)
             {
-                run_generic (filename, media_loader, TRUE, is_first_frame);
+                run_generic (filename, media_loader, TRUE, is_first_frame,
+                             watch_placement_id);
                 chicle_media_loader_destroy (media_loader);
             }
             is_first_frame = FALSE;
@@ -989,7 +995,7 @@ run_vertical (ChiclePathQueue *path_queue)
             continue;
         }
 
-        result = run_generic (path, media_loader, n_processed > 1 ? FALSE : TRUE, TRUE);
+        result = run_generic (path, media_loader, n_processed > 1 ? FALSE : TRUE, TRUE, -1);
         if (result == FILE_FAILED)
             n_failed++;
 
@@ -1035,6 +1041,7 @@ run_grid (ChiclePathQueue *path_queue)
     chicle_grid_layout_set_print_labels (grid_layout, options.label);
     chicle_grid_layout_set_link_labels (grid_layout, options.link_labels != CHICLE_TRISTATE_FALSE ? TRUE : FALSE);
     chicle_grid_layout_set_use_unicode (grid_layout, options.use_unicode);
+    chicle_grid_layout_set_placement_counter (grid_layout, placement_counter);
     chicle_grid_layout_set_path_queue (grid_layout, path_queue);
 
     while (!interrupted_by_user && chicle_grid_layout_print_chunk (grid_layout, term))
@@ -1042,6 +1049,78 @@ run_grid (ChiclePathQueue *path_queue)
 
     chafa_canvas_config_unref (canvas_config);
     chicle_grid_layout_destroy (grid_layout);
+    return 0;
+}
+
+static void
+write_kitty_control_sequence (const gchar *seq)
+{
+    if (options.passthrough == CHAFA_PASSTHROUGH_NONE)
+    {
+        chafa_term_write (term, seq, (gint) strlen (seq));
+        return;
+    }
+
+    /* Multiplexers need the APC bytes wrapped in their passthrough DCS.
+     * For tmux, every escape inside the wrapped command is doubled. */
+    GString *wrapped = g_string_new (NULL);
+
+    if (options.passthrough == CHAFA_PASSTHROUGH_TMUX)
+    {
+        g_string_append (wrapped, "\033Ptmux;");
+
+        for (const gchar *p = seq; *p; p++)
+        {
+            if (*p == '\033')
+                g_string_append_c (wrapped, '\033');
+            g_string_append_c (wrapped, *p);
+        }
+
+        g_string_append (wrapped, "\033\\");
+    }
+    else
+    {
+        g_string_append (wrapped, "\033P");
+        g_string_append (wrapped, seq);
+        g_string_append (wrapped, "\033\\");
+    }
+
+    chafa_term_write (term, wrapped->str, (gint) wrapped->len);
+    g_string_free (wrapped, TRUE);
+}
+
+static void
+emit_kitty_image_delete (guint id)
+{
+    gchar seq [CHAFA_TERM_SEQ_LENGTH_MAX + 1];
+    gchar *p0;
+
+    if (!options.term_info || !term)
+        return;
+
+    p0 = chafa_term_info_emit_delete_kitty_image (options.term_info, seq, id);
+    if (!p0)
+        return;
+
+    *p0 = '\0';
+    write_kitty_control_sequence (seq);
+    chafa_term_flush (term);
+}
+
+static int
+remove_kitty_image (void)
+{
+    if (!options.image_id_set
+        || options.pixel_mode != CHAFA_PIXEL_MODE_KITTY
+        || !options.term_info
+        || !term)
+    {
+        g_printerr ("%s: Cannot remove a Kitty image without --image-id=ID and -f kitty.\n",
+                    options.executable_name);
+        return 2;
+    }
+
+    emit_kitty_image_delete (options.image_id);
     return 0;
 }
 
@@ -1089,9 +1168,29 @@ main (int argc, char *argv [])
     }
 
     /* --version and --help can skip all the init/deinit stuff */
-    if (options.skip_processing
-        || chicle_path_queue_get_length (global_path_queue) == 0)
+    if (options.skip_processing)
         goto out;
+
+    if (options.remove_image)
+    {
+        ret = remove_kitty_image ();
+        goto out;
+    }
+
+    if (chicle_path_queue_get_length (global_path_queue) == 0)
+        goto out;
+
+    if (options.pixel_mode == CHAFA_PIXEL_MODE_KITTY)
+    {
+        guint id_max = (options.passthrough == CHAFA_PASSTHROUGH_NONE)
+            ? CHICLE_KITTY_IMAGE_ID_MAX
+            : CHICLE_KITTY_PLACEHOLDER_ID_MAX;
+
+        if (options.image_id_set)
+            placement_counter = chicle_placement_counter_new_with_start (options.image_id, id_max);
+        else
+            placement_counter = chicle_placement_counter_new (id_max);
+    }
 
     prepare_fast_exit (options.term_info);
     tty_options_init ();
@@ -1116,6 +1215,16 @@ main (int argc, char *argv [])
     }
 
     tty_options_deinit ();
+
+    /* A interrupted --watch session owns one stable Kitty image ID. Release
+     * only that preview when the user closes it with a signal. */
+    if (options.watch
+        && interrupted_by_user
+        && watch_placement_id >= 0
+        && options.pixel_mode == CHAFA_PIXEL_MODE_KITTY)
+    {
+        emit_kitty_image_delete ((guint) watch_placement_id);
+    }
 
 out:
     if (term)

@@ -1,0 +1,145 @@
+../tools/chafa/chafa -f symbol -c 16 --dither fs -s 1 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f symbol -c 16 --dither fs -s 3 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f symbol -c 16 --dither fs -s 13x13 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f symbol -c 16 --dither fs -s 133 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f sixel -c 16 --dither fs -s 1 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f sixel -c 16 --dither fs -s 3 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f sixel -c 16 --dither fs -s 13x13 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f sixel -c 16 --dither fs -s 133 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f kitty -c 16 --dither fs -s 1 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f kitty -c 16 --dither fs -s 3 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f kitty -c 16 --dither fs -s 13x13 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f kitty -c 16 --dither fs -s 133 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f iterm -c 16 --dither fs -s 1 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f iterm -c 16 --dither fs -s 3 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f iterm -c 16 --dither fs -s 13x13 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+../tools/chafa/chafa -f iterm -c 16 --dither fs -s 133 --threads 12 -d 0 --speed max ../../tests/data/bad/* >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.am': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/Makefile.in': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libavif-inf-frame-duration.avif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-lzw-oob.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/libnsgif-uninitialized-frame-fields.gif': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zero-length-literal.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/lodepng-zlib-big-alloc.png': Unknown file format
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/bad/no-frame-data.gif': Unknown file format
+PASS chafa-tool-bad-test.sh (exit status: 0)

@@ -9,6 +9,8 @@ complete -c chafa        -l 'version'                     -d 'Show version'
 complete -c chafa -o 'v' -l 'verbose'                     -d 'Be verbose'
 
 complete -c chafa -o 'f' -l 'format'      -x -a 'iterm kitty sixels symbols' -d 'Set output format'
+complete -c chafa        -l 'image-id'   -x                  -d 'Use an explicit Kitty image ID'
+complete -c chafa        -l 'remove-image'                  -d 'Delete the Kitty image selected by --image-id and exit'
 complete -c chafa -o 'O' -l 'optimize'    -x -a "(seq 0 9)"                  -d 'Compress the output by using control sequences intelligently'
 complete -c chafa        -l 'relative'    -x -a 'on off'                     -d 'Use relative cursor positioning'
 complete -c chafa        -l 'passthrough' -x -a 'auto none screen tmux'      -d 'Graphics protocol passthrough'

@@ -1,0 +1,16 @@
+TAP version 14
+# random seed: R02S2aa4e6a050124f747ae6940336747603
+1..3
+# Start of canvas tests
+# Start of symbols tests
+# Start of fgbg tests
+ok 1 /canvas/symbols/fgbg/st
+ok 2 /canvas/symbols/fgbg/mt
+# slow test /canvas/symbols/fgbg/mt executed in 0.97 secs
+# End of fgbg tests
+# End of symbols tests
+# Start of colors tests
+ok 3 /canvas/colors/fgbg
+# End of colors tests
+# End of canvas tests
+PASS canvas-test (exit status: 0)

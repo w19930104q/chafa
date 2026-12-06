@@ -162,6 +162,30 @@ may confuse the terminal or other programs. Defaults to off.
 </para></listitem>
 </varlistentry>
 
+<varlistentry>
+<term><option>--image-id <replaceable>id</replaceable></option></term>
+<listitem><para>
+Use an explicit Kitty image ID instead of allocating one from Chafa's
+coordinated counter. IDs must be in the range 1-9999 for native Kitty
+output. With <option>--passthrough=screen</option> or
+<option>--passthrough=tmux</option>, Unicode placeholders encode the ID in
+an 8-bit foreground color, so the range is limited to 1-255. Multiple input
+files and grid tiles receive ascending IDs starting at
+<replaceable>id</replaceable>.
+</para></listitem>
+</varlistentry>
+
+<varlistentry>
+<term><option>--remove-image</option></term>
+<listitem><para>
+Emit a Kitty graphics delete sequence for the ID selected by
+<option>--image-id</option> and exit without processing image files. This
+removes only the image with that ID; other previews and terminal contents
+are unaffected. The sequence is wrapped for screen or tmux when
+<option>--passthrough</option> selects that multiplexer.
+</para></listitem>
+</varlistentry>
+
 </variablelist>
 </refsect1>
 

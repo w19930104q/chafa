@@ -1,0 +1,12 @@
+../tools/chafa/chafa --animate no ../../tests/data/good/pixel.png >/dev/null
+../tools/chafa/chafa --animate no  ../../tests/data/good/pixel.png ../../tests/data/good/pixel.gif >/dev/null
+../tools/chafa/chafa --animate no  ../../tests/data/good/pixel.png ../../tests/data/missing.foo >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/missing.foo': No such file or directory
+../tools/chafa/chafa --animate no  ../../tests/data/missing1.foo ../../tests/data/missing2.foo >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/missing1.foo': No such file or directory
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '../../tests/data/missing2.foo': No such file or directory
+../tools/chafa/chafa --help  >/dev/null
+../tools/chafa/chafa --version  >/dev/null
+../tools/chafa/chafa  >/dev/null
+/workspace/build/tools/chafa/.libs/chafa: Failed to open '-': Could not cache input stream
+PASS chafa-tool-retval-test.sh (exit status: 0)

@@ -29,6 +29,7 @@ typedef struct
     ChicleMediaLoader *loader;
     GString **output;
     GError *error;
+    guint placement_id;
 }
 Slot;
 
@@ -46,6 +47,7 @@ struct ChicleMediaPipeline
     gint target_width, target_height;
     ChafaAlign halign, valign;
     ChafaTuck tuck;
+    ChiclePlacementCounter *placement_counter;
     guint want_loader : 1;
     guint want_output : 1;
 };
@@ -83,7 +85,7 @@ build_canvas (ChafaPixelType pixel_type, const guint8 *pixels,
 }
 
 static GString **
-format_image (ChicleMediaPipeline *pipeline, ChicleMediaLoader *loader)
+format_image (ChicleMediaPipeline *pipeline, ChicleMediaLoader *loader, guint placement_id)
 {
     ChafaPixelType pixel_type;
     gconstpointer pixels;
@@ -102,7 +104,7 @@ format_image (ChicleMediaPipeline *pipeline, ChicleMediaLoader *loader)
     canvas = build_canvas (pixel_type, pixels,
                            src_width, src_height, src_rowstride,
                            pipeline->canvas_config,
-                           -1,
+                           (gint) placement_id,
                            pipeline->halign, pipeline->valign,
                            pipeline->tuck);
     chafa_canvas_print_rows (canvas, pipeline->term_info, &output, NULL);
@@ -132,7 +134,7 @@ thread_func (gpointer ctx, gpointer data)
         && pipeline->canvas_config
         && pipeline->term_info)
     {
-        output = format_image (pipeline, loader);
+        output = format_image (pipeline, loader, slot->placement_id);
         if (!output)
             g_set_error (&error, G_FILE_ERROR, G_FILE_ERROR_FAILED,
                          "Decoding failed");
@@ -182,6 +184,9 @@ fill_pipeline (ChicleMediaPipeline *pipeline)
             slot->path = chicle_path_queue_pop (pipeline->path_queue);
         if (!slot->path)
             break;
+
+        if (pipeline->placement_counter)
+            slot->placement_id = chicle_placement_counter_get_next_id (pipeline->placement_counter);
 
         DEBUG (g_printerr ("Req (%d) %s\n", nth_slot (pipeline, i), slot->path));
         g_thread_pool_push (pipeline->thread_pool, slot, NULL);
@@ -344,6 +349,13 @@ chicle_media_pipeline_set_formatting (ChicleMediaPipeline *pipeline,
     pipeline->halign = halign;
     pipeline->valign = valign;
     pipeline->tuck = tuck;
+}
+
+void
+chicle_media_pipeline_set_placement_counter (ChicleMediaPipeline *pipeline,
+                                             ChiclePlacementCounter *counter)
+{
+    pipeline->placement_counter = counter;
 }
 
 gboolean

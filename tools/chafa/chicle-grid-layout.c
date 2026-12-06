@@ -42,6 +42,7 @@ struct ChicleGridLayout
     guint link_labels : 1;
     guint use_unicode : 1;
     guint is_printing : 1;
+    ChiclePlacementCounter *placement_counter;
 };
 
 static void
@@ -471,6 +472,15 @@ chicle_grid_layout_set_use_unicode (ChicleGridLayout *grid, gboolean use_unicode
     grid->use_unicode = use_unicode;
 }
 
+void
+chicle_grid_layout_set_placement_counter (ChicleGridLayout *grid,
+                                         ChiclePlacementCounter *counter)
+{
+    g_return_if_fail (grid != NULL);
+
+    grid->placement_counter = counter;
+}
+
 gboolean
 chicle_grid_layout_print_chunk (ChicleGridLayout *grid, ChafaTerm *term)
 {
@@ -499,6 +509,8 @@ chicle_grid_layout_print_chunk (ChicleGridLayout *grid, ChafaTerm *term)
                                               grid->halign,
                                               grid->valign,
                                               grid->tuck);
+        chicle_media_pipeline_set_placement_counter (grid->media_pipeline,
+                                                    grid->placement_counter);
 
         update_geometry (grid);
     }

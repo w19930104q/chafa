@@ -1,0 +1,11 @@
+TAP version 14
+# random seed: R02S0135df4d2eb8dfbb1ea37d17ec6793ec
+1..5
+# Start of loader-arithmetic tests
+ok 1 /loader-arithmetic/overflow-rejected
+ok 2 /loader-arithmetic/zero-dimensions-rejected
+ok 3 /loader-arithmetic/max-size-boundary
+ok 4 /loader-arithmetic/extent-boundary
+ok 5 /loader-arithmetic/valid-size-accepted
+# End of loader-arithmetic tests
+PASS loader-arithmetic-test (exit status: 0)

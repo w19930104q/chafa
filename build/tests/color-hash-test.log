@@ -1,0 +1,10 @@
+TAP version 14
+# random seed: R02S45fa06e03ebbb24d80c21dc1f5de5244
+1..4
+# Start of color-hash tests
+ok 1 /color-hash/sentinel
+ok 2 /color-hash/empty
+ok 3 /color-hash/lru
+ok 4 /color-hash/shared
+# End of color-hash tests
+PASS color-hash-test (exit status: 0)

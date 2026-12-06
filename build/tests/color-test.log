@@ -1,0 +1,10 @@
+TAP version 14
+# random seed: R02S8520e86b929449bc418aca1f81d1bfd3
+1..2
+# Start of color tests
+# Start of din99d tests
+ok 1 /color/din99d/neutral-axis
+ok 2 /color/din99d/reference
+# End of din99d tests
+# End of color tests
+PASS color-test (exit status: 0)

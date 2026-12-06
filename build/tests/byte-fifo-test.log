@@ -1,0 +1,8 @@
+TAP version 14
+# random seed: R02S4586f4db32a730eea438fcf1b95c3fba
+1..2
+ok 1 /byte-fifo
+# Start of byte-fifo tests
+ok 2 /byte-fifo/restart-pos
+# End of byte-fifo tests
+PASS byte-fifo-test (exit status: 0)

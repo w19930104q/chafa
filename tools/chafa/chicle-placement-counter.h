@@ -26,7 +26,14 @@ G_BEGIN_DECLS
 
 typedef struct ChiclePlacementCounter ChiclePlacementCounter;
 
-ChiclePlacementCounter *chicle_placement_counter_new (void);
+/* Automatic IDs are coordinated through a locked cache file. @max_id is the
+ * inclusive upper bound and must be at least 1. */
+ChiclePlacementCounter *chicle_placement_counter_new (guint max_id);
+
+/* Explicit IDs form an in-process ascending sequence. This is used by
+ * --image-id, where the caller supplies the first ID. */
+ChiclePlacementCounter *chicle_placement_counter_new_with_start (guint first_id, guint max_id);
+
 void chicle_placement_counter_destroy (ChiclePlacementCounter *counter);
 
 guint chicle_placement_counter_get_next_id (ChiclePlacementCounter *counter);

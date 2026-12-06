@@ -23,6 +23,7 @@
 #include <chafa.h>
 #include "chicle-media-loader.h"
 #include "chicle-path-queue.h"
+#include "chicle-placement-counter.h"
 
 G_BEGIN_DECLS
 
@@ -43,6 +44,8 @@ void chicle_media_pipeline_set_formatting (ChicleMediaPipeline *pipeline,
                                            ChafaAlign halign,
                                            ChafaAlign valign,
                                            ChafaTuck tuck);
+void chicle_media_pipeline_set_placement_counter (ChicleMediaPipeline *pipeline,
+                                                  ChiclePlacementCounter *counter);
 
 gboolean chicle_media_pipeline_pop (ChicleMediaPipeline *pipeline,
                                     gchar **path_out,

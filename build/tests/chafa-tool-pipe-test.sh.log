@@ -1,0 +1,2 @@
+../tools/chafa/chafa -f symbol -c full -s 63 --threads 12 --animate no <  ../../tests/data/good/card-32c-noalpha.png >/dev/null
+PASS chafa-tool-pipe-test.sh (exit status: 0)

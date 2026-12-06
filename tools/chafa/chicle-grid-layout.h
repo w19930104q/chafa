@@ -23,6 +23,7 @@
 #include <glib.h>
 #include "chafa-term.h"
 #include "chicle-path-queue.h"
+#include "chicle-placement-counter.h"
 
 G_BEGIN_DECLS
 
@@ -41,6 +42,8 @@ void chicle_grid_layout_set_tuck (ChicleGridLayout *grid, ChafaTuck tuck);
 void chicle_grid_layout_set_print_labels (ChicleGridLayout *grid, gboolean print_labels);
 void chicle_grid_layout_set_link_labels (ChicleGridLayout *grid, gboolean link_labels);
 void chicle_grid_layout_set_use_unicode (ChicleGridLayout *grid, gboolean use_unicode);
+void chicle_grid_layout_set_placement_counter (ChicleGridLayout *grid,
+                                              ChiclePlacementCounter *counter);
 
 gboolean chicle_grid_layout_print_chunk (ChicleGridLayout *grid, ChafaTerm *term);
 

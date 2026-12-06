@@ -246,6 +246,15 @@ print_summary (void)
     "      --polite=BOOL  Polite mode [on, off]. Inhibits escape sequences that may\n"
     "                     confuse other programs. Defaults to off.\n"
 
+    "\nKitty image identity:\n"
+
+    "      --image-id=ID  Use an explicit Kitty image ID [1-9999]. With screen or\n"
+    "                     tmux passthrough, IDs are limited to [1-255] because the\n"
+    "                     placeholder color encodes the ID. Multiple files and grid\n"
+    "                     tiles receive ascending IDs starting at this value.\n"
+    "      --remove-image  Emit a Kitty delete sequence for the ID given by\n"
+    "                     --image-id and exit without processing image files.\n"
+
     "\nSize and layout:\n"
 
     "      --align=ALIGN  Horizontal and vertical alignment (e.g. \"top,left\").\n"
@@ -1177,6 +1186,30 @@ parse_passthrough_arg (G_GNUC_UNUSED const gchar *option_name, const gchar *valu
 }
 
 static gboolean
+parse_image_id_arg (G_GNUC_UNUSED const gchar *option_name, const gchar *value,
+                    G_GNUC_UNUSED gpointer data, GError **error)
+{
+    char *end = NULL;
+    unsigned long long id;
+
+    errno = 0;
+    id = strtoull (value, &end, 10);
+
+    if (errno != 0 || end == value || *end != '\0'
+        || id < 1 || id > CHICLE_KITTY_IMAGE_ID_MAX)
+    {
+        g_set_error (error, G_OPTION_ERROR, G_OPTION_ERROR_BAD_VALUE,
+                     "Image ID must be an integer in the range [1-%u].",
+                     CHICLE_KITTY_IMAGE_ID_MAX);
+        return FALSE;
+    }
+
+    options.image_id = (guint) id;
+    options.image_id_set = TRUE;
+    return TRUE;
+}
+
+static gboolean
 parse_glyph_file_arg (G_GNUC_UNUSED const gchar *option_name, const gchar *value, G_GNUC_UNUSED gpointer data, GError **error)
 {
     gboolean result = FALSE;
@@ -1960,6 +1993,8 @@ chicle_parse_options (int *argc, char **argv [])
         { "fit-width",   '\0', 0, G_OPTION_ARG_NONE,     &options.fit_to_width, "Fit to width", NULL },
         { "font-ratio",  '\0', 0, G_OPTION_ARG_CALLBACK, parse_font_ratio_arg,  "Font ratio", NULL },
         { "format",      'f',  0, G_OPTION_ARG_CALLBACK, parse_format_arg,      "Format of output pixel data (iterm, kitty, sixels or symbols)", NULL },
+        { "image-id",    '\0', 0, G_OPTION_ARG_CALLBACK, parse_image_id_arg,   "Use this Kitty image ID for the output", NULL },
+        { "remove-image", '\0', 0, G_OPTION_ARG_NONE,     &options.remove_image, "Delete the Kitty image selected by --image-id and exit", NULL },
         { "fuzz-options", '\0', 0, G_OPTION_ARG_NONE,    &options.fuzz_options, "Fuzz the options", NULL },
         { "glyph-file",  '\0', 0, G_OPTION_ARG_CALLBACK, parse_glyph_file_arg,  "Glyph file", NULL },
         { "grid",        '\0', 0, G_OPTION_ARG_CALLBACK, parse_grid_arg,        "Grid", NULL },
@@ -2058,6 +2093,9 @@ chicle_parse_options (int *argc, char **argv [])
     options.label = FALSE;
     options.link_labels = CHICLE_TRISTATE_AUTO;
     options.use_unicode = TRUE;
+    options.image_id = 0;
+    options.image_id_set = FALSE;
+    options.remove_image = FALSE;
 
     if (!g_option_context_parse (context, argc, argv, &error))
     {
@@ -2417,6 +2455,32 @@ chicle_parse_options (int *argc, char **argv [])
         && options.pixel_mode != CHAFA_PIXEL_MODE_SYMBOLS)
         chicle_apply_passthrough_workarounds_tmux ();
 
+    if (options.image_id_set || options.remove_image)
+    {
+        if (options.pixel_mode != CHAFA_PIXEL_MODE_KITTY)
+        {
+            g_printerr ("%s: --image-id and --remove-image require the Kitty graphics format (-f kitty).\n",
+                        options.executable_name);
+            goto out;
+        }
+
+        if (options.remove_image && !options.image_id_set)
+        {
+            g_printerr ("%s: --remove-image requires --image-id=ID.\n",
+                        options.executable_name);
+            goto out;
+        }
+
+        if (options.image_id_set
+            && options.passthrough != CHAFA_PASSTHROUGH_NONE
+            && options.image_id > 255)
+        {
+            g_printerr ("%s: --image-id values above 255 require native Kitty output (--passthrough=none).\n",
+                        options.executable_name);
+            goto out;
+        }
+    }
+
     if (options.work_factor < 1 || options.work_factor > 9)
     {
         g_printerr ("%s: Work factor must be in the range [1-9].\n", options.executable_name);
@@ -2447,14 +2511,16 @@ chicle_parse_options (int *argc, char **argv [])
     }
     else if (global_path_queue_n_stdin < 1
              && chicle_path_queue_get_length (global_path_queue) == 0
-             && !isatty (STDIN_FILENO))
+             && !isatty (STDIN_FILENO)
+             && !options.remove_image)
     {
         /* Receiving data through a pipe, and no file arguments. Act as if
          * invoked with "chafa -". */
 
         options.args = g_list_append (NULL, g_strdup ("-"));
     }
-    else if (chicle_path_queue_get_length (global_path_queue) == 0)
+    else if (chicle_path_queue_get_length (global_path_queue) == 0
+             && !options.remove_image)
     {
         /* No arguments, no pipe, no file lists, and no cry for help. */
         print_brief_summary ();

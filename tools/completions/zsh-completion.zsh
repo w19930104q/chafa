@@ -27,6 +27,8 @@ local options=(
   --fit-width"[Fit images to view's width, possibly exceeding their height]"
   --font-ratio"[Target font's width/height ratio. Can be specified as a real number or a fraction. Defaults to 1/2]:W/H"
   {-f,--format}"[Set output format]:FORMAT:(iterm kitty sixels symbols)"
+  --image-id"[Use an explicit Kitty image ID]:ID"
+  --remove-image"[Delete the Kitty image selected by --image-id and exit]"
   --glyph-file"[Load glyph information from FILE]:FILE:_files"
   --grid"[Lay out images in a grid of CxR columns/rows per screenful. C or R may be omitted, e.g. '--grid 4'. Can be 'auto']:CxR"
   {-g,--grid-on}"[Alias for '--grid auto']"

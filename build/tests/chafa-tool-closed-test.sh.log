@@ -1,0 +1,5 @@
+/usr/bin/timeout 20 ../tools/chafa/chafa -f symbol -c full -s 400x200 --stretch <&- >/dev/null ../../tests/data/good/card-full-noalpha.png
+/usr/bin/timeout 20 ../tools/chafa/chafa -f symbol -c full -s 400x200 --stretch >&-  ../../tests/data/good/card-full-noalpha.png
+/usr/bin/timeout 20 ../tools/chafa/chafa -f symbol -c full -s 400x200 --stretch <&- >&-  ../../tests/data/good/card-full-noalpha.png
+/usr/bin/timeout 20 ../tools/chafa/chafa -f symbol -c full -s 400x200 --stretch <&- >&- 2>&- ../../tests/data/good/card-full-noalpha.png
+PASS chafa-tool-closed-test.sh (exit status: 0)
